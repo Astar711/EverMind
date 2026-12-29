@@ -1,0 +1,52 @@
+[project]
+name = "evermind"
+version = "0.2.0"
+description = "EverMind — a continually learning personal agent for knowledge workers"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "typer>=0.29.3",
+    "rich>=15.0.0",
+    "pydantic>=2.14.4",
+    "openai>=3.68.0",
+    "python-dotenv>=1.2.4",
+    "pypdf>=5",
+    "langgraph>=1,<2",
+    "mcp>=1.20,<2",
+    "wasmtime>=51,<52",
+    "starlette>=0.45",
+    "uvicorn>=0.34",
+    "langsmith>=0.4",
+]
+
+[project.scripts]
+evermind = "evermind.__main__:main"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evermind"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

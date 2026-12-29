@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="evermind" content="__TOKEN__">
+  <title>EverMind · 本地个人助理</title>
+  <link rel="icon" href="/brand.svg">
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="message" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 3v-4a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3Z"/><path d="M8 9h8M8 13h5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m-14 0 1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></symbol>
+    <symbol id="tray" viewBox="0 0 24 24"><path d="m3 13 4-9h10l4 9v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm0 0h6a3 3 0 0 0 6 0h6"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0 4h20"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3h1Zm8 0v5h5M9 12h6m-6 4h4"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v7q0 6-8 10-8-4-8-10V5Zm-4 10 3 3 5-6"/></symbol>
+  </svg>
+  <aside>
+    <a class="brand" href="#ask"><img src="/brand.svg" alt="">EverMind</a>
+    <span class="nav-label">个人工作区</span>
+    <nav aria-label="工作区导航">
+      <a href="#ask"><svg><use href="#message"/></svg>知识问答</a>
+      <a href="#library"><svg><use href="#book"/></svg>资料库</a>
+      <a href="#study"><svg><use href="#sun"/></svg>学习回顾</a>
+      <a href="#practice"><svg><use href="#mic"/></svg>模拟面试</a>
+      <a href="#alerts"><svg><use href="#tray"/></svg>收件箱<span id="unread"></span></a>
+      <a href="#projects"><svg><use href="#folder"/></svg>项目任务</a>
+    </nav>
+    <div class="privacy">
+      <span><svg><use href="#shield"/></svg>本地工作区</span>
+      <small>仅使用本机资料与模拟角色<br>不连接云端模型</small>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <strong id="section">知识问答</strong>
+      <div><span id="day"></span><span class="status"><i></i>本地模式</span></div>
+    </header>
+    <article id="view" aria-live="polite">正在打开本地工作区…</article>
+    <noscript>在本机浏览器启用 JavaScript 后即可打开工作区。</noscript>
+  </main>
+  <dialog id="detail" aria-label="原始资料">
+    <form method="dialog"><button aria-label="关闭" class="ghost"><svg><use href="#cross"/></svg></button></form>
+    <div id="details"></div>
+  </dialog>
+  <div id="toast" role="alert" hidden></div>
+</body>
+</html>

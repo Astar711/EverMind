@@ -1,0 +1,50 @@
+# 默认只跟踪可运行源码和下列项目文件。新增发布路径时先审阅内容。
+*
+!/.gitignore
+!/.gitattributes
+!/.python-version
+!/README.md
+!/pyproject.toml
+!/uv.lock
+
+# Python 包和工作台静态资源。models 内仅发布调用接口的 Python 源码。
+!/src/
+!/src/evermind/
+!/src/evermind/**/
+!/src/evermind/**/*.py
+!/src/evermind/interfaces/web/index.html
+!/src/evermind/interfaces/web/app.css
+!/src/evermind/interfaces/web/app.js
+!/src/evermind/interfaces/web/brand.svg
+!/src/evermind/interfaces/web/landscape.svg
+
+# 仅保留独立运行的测试。依赖本地实验集的测试随实验集留在本机。
+!/tests/
+!/tests/unit/
+!/tests/integration/
+!/tests/unit/test_*.py
+!/tests/integration/test_*.py
+/tests/unit/test_knowledge_benchmarks.py
+/tests/integration/test_decision_evals.py
+
+# 即使位于源码树中，本地资料、运行记录与生成文件也不参与提交。
+.env*
+__pycache__/
+.venv/
+docs/
+workspace/
+logs/
+traces/
+reports/
+data/
+datasets/
+benchmarks/
+experiments/
+runs/
+results/
+artifacts/
+checkpoints/
+weights/
+.cache/
+private/
+secrets/
